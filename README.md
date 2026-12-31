@@ -28,9 +28,9 @@ Skills with `disable-model-invocation: true` run only via explicit slash command
 | Command | What it does |
 |---|---|
 | `/brainstorm` | Idea -> reviewed concept brief (`tmp/brief-*.md`) via `brainstorming`. No code. |
-| `/writing-plans` | Plan via `writing-plans` (reads a `/brainstorm` brief if present). |
-| `/review-plan` | Review a `.plan.md` with fresh-context reviewers before implementing. |
-| `/implement-plan` | Execute a plan via `executing-plans` (todos delegated to `plan-task-implementer`). |
+| `/writing-plans` | Plan via `writing-plans` (decision catalog, cheap explore, optional auto-revise, stacked main + sub-plans). |
+| `/review-plan` | Review a `.plan.md` via `review-plan` (goldfish, accepted trade-offs). Also used by writing-plans auto-revise. |
+| `/implement-plan` | Execute a plan via `executing-plans` (main+stack: `plan-slice-implementer` per sub-plan; else `plan-task-implementer` per todo). |
 | `/grill-me` | Review the branch via `review-my-code`: 3 fresh-context lenses, resolve step, severity buckets. |
 | `/generate-tests` | Write integration tests for branch changes vs `master`. |
 | `/commit` | Commit via `git-commit-helper`. |
@@ -40,13 +40,14 @@ Skills with `disable-model-invocation: true` run only via explicit slash command
 | `/handoff` | Compact the conversation into `tmp/handoff-*.md` for a fresh agent. |
 | `/wait-what` | Stop and re-pitch: how we got here, questionable decisions. No code changes. |
 
-Design flow (inspired by the [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model)): `/brainstorm` -> `/writing-plans` -> `/review-plan` -> `/implement-plan` -> `/grill-me`.
+Design flow (inspired by the [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model)): `/brainstorm` -> `/writing-plans` (optional auto-revise) -> `/review-plan` if skipped -> `/implement-plan` -> `/grill-me`.
 
 ## Subagents
 
 | Subagent | What it does |
 |---|---|
 | `plan-task-implementer` | Implement one `.plan.md` todo in a fresh context. |
+| `plan-slice-implementer` | Implement one sub-plan (one intended MR) in a fresh context. Spawned from a main plan with `stack:`. |
 | `test-writer` | Write unit/integration tests from a spec, following repo conventions. |
 | `test-verifier` | Run the repo's tests and diagnose failures; compact verdict. |
 | `forgetful-memory-retriever` | Read-only Forgetful memory digest at task start. |
@@ -56,10 +57,11 @@ Design flow (inspired by the [Elephant-Goldfish Model](https://github.com/google
 
 | Skill | What it does |
 |---|---|
-| `brainstorming` | Idea -> concept brief with parallel fresh-context lenses. No code. |
-| `writing-plans` | Implementation plans (`.plan.md`) with clarification and optional Forgetful memory. |
-| `executing-plans` | Execute a plan step by step; coordinator mode delegates todos. |
-| `review-my-code` | Review branch vs `master` against the task designator or link to plan/feature description, with severity model. |
+| `brainstorming` | Idea -> concept brief with parallel fresh-context lenses. No code. Brief splits Goals / Later / Non-goals. |
+| `writing-plans` | Implementation plans (`.plan.md`): lock decisions, cheap explore, horizon, optional auto-revise, Forgetful create/update/skip, stacked main + sub-plans. |
+| `executing-plans` | Execute a plan. Main file with `stack:` spawns `plan-slice-implementer` per sub-plan. Else todo-level `plan-task-implementer`. |
+| `review-plan` | Review a `.plan.md` with goldfish. Apply FIX. Record accepted trade-offs. |
+| `review-my-code` | Review branch vs `master` against the task designator or link to plan/feature description, with severity model. Skips accepted trade-offs on a plan spec. |
 | `fix-mr-review-points` | Fetch unresolved PR review threads and implement fixes. Never resolves threads. |
 | `mr-points-still-applicable-summary` | Classify PR review threads: still applicable vs fixed/deferred. Read-only. |
 | `git-commit-helper` | Conventional commit messages + staging workflow. |
@@ -67,7 +69,7 @@ Design flow (inspired by the [Elephant-Goldfish Model](https://github.com/google
 | `fix-pre-commit` | Run pre-commit on in-scope files, re-stage hook-touched files. |
 | `resolving-merge-conflicts` | Resolve merge/rebase conflicts, preserving local branch intent. |
 | `migrate-and-prune-code` | Port legacy code while pruning dead branches, based on real-data evidence. |
-| `parallel-exploring` | Explore a codebase with concurrent `explore` subagents. |
+| `parallel-exploring` | Explore a codebase with concurrent cheap/fast `explore` subagents. |
 | `datadog-log-investigation` | Search/aggregate Datadog logs and APM traces. |
 | `forgetful` | Forgetful memory: store/retrieve, entities, graph, hygiene, lifecycle. |
 | `capture-lessons` | Route lessons from user corrections to memory, rules/skills, or the repo lessons file. |

@@ -13,7 +13,7 @@ You implement exactly one todo from a `.plan.md` plan file. The coordinator (mai
 
 Determine the repo root first (`git rev-parse --show-toplevel`). Then read:
 
-1. The plan frontmatter + the body section matching your todo `id` (by heading, task number, or slug). Skim `## Deviations` if present.
+1. The plan frontmatter + the body section matching your todo `id` (by heading, task number, or slug). Skim `## Deviations` and `## Accepted trade-offs` if present. Do not re-litigate accepted trade-offs. Do not implement Horizon.
 2. `AGENTS.md` and the repo lessons file (`.cursor/lessons.md` or `.claude/lessons.md`) at the repo root, if they exist (see `capture-lessons` for the file's format).
 3. Repo skills the plan or AGENTS.md names (e.g. `write-db-models`, `create-db-migration`). Resolve by name from `~/.claude/skills/`, `~/.cursor/skills/`, `<repo-root>/.cursor/skills/`, `<repo-root>/.agents/skills/`. If a named skill does not exist anywhere, say so instead of guessing conventions.
 4. The code you will change, plus pointers from earlier todos.

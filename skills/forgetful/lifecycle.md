@@ -38,6 +38,20 @@ Engage at these triggers. Below them, skip Forgetful entirely.
 
 **Action**: delegate to the `forgetful-memory-updater` subagent. Provide a short list of verified **business-logic** facts with provenance (production files, PR/MR URL, confidence). Do **not** ask it to store test cases, factories, fixtures, or “how to fix test X” — see [SKILL.md](SKILL.md) (business logic only).
 
+### Plan-time candidate filter (do not persist)
+
+During planning, classify each candidate before you list it in the plan. Do **not** call `create_memory`.
+
+Use [SKILL.md](SKILL.md) (what belongs / what must not) and the retriever digest.
+
+| Class | When |
+|---|---|
+| **create** | Durable domain fact. Digest has no matching memory. |
+| **update** | Digest has a memory ID. New detail belongs on it. |
+| **skip** | Not business logic. Or digest already stores it. |
+
+List only **create** and **update** in the plan's Forgetful section. Name the existing memory ID on every update. Persist after verified implementation via `forgetful-memory-updater`.
+
 ### Skip Forgetful
 
 - One-liner edits, typo fixes, formatting, or doc tweaks.
@@ -51,8 +65,9 @@ Copy this into feature planning todos:
 ```
 - [ ] Pre-work: retrieve relevant memories (forgetful-memory-retriever)
 - [ ] Incorporate digest into plan / design decisions
+- [ ] Filter candidates: create / update / skip (plan-time; do not persist)
 - [ ] Implement and verify
-- [ ] Post-work: persist decisions (forgetful-memory-updater)
+- [ ] Post-work: persist create/update candidates (forgetful-memory-updater)
 - [ ] Verify retrieval of new memory for the same topic
 ```
 
@@ -97,5 +112,6 @@ Expect back from updater: actions performed (created/updated/linked/obsolete/ent
 
 - Running `query_memory`/`create_memory` directly from the main agent when a subagent can isolate the work.
 - Persisting speculative design notes before implementation is verified.
+- Listing skip candidates (tests, fixtures, already-stored facts) in the plan.
 - Duplicating instructions from [memory.md](memory.md) or [hygiene.md](hygiene.md); link to them instead.
 - Engaging Forgetful for trivial changes.

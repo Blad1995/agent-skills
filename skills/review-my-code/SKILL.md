@@ -13,6 +13,7 @@ This skill reviews the current branch's changes against `master`, ensuring they 
 - Run `git diff master...HEAD` (or the equivalent for the base branch) to see committed branch changes. If uncommitted work matters, also run `git diff` (unstaged) and `git diff --staged` (staged).
 - **Check the task**: Does the code adhere to the task spec?
   - Spec sources, first match wins: task designator or link to plan/feature description given by the user (e.g. `ABC-123`, URL, file path, or pasted text) > `.plan.md` / `tmp/brief-*.md` for this branch > task designator in `git branch --show-current`. Resolve a designator or link with whatever plugin/MCP/tool is enabled for it. If no spec is found, **ask the user once**; if there is none, review against the diff and commit messages only and say so.
+  - If the spec is a plan file, read `## Accepted trade-offs`. Do not raise those findings as Errors. They were ignored on purpose.
 - **Persist context for reviewers**: write the diff to `<repo root>/tmp/review-diff-<slug>.patch` and the task spec text to `<repo root>/tmp/review-spec-<slug>.md` (create `tmp/` if missing).
 
 ## 1a. Fresh-context reviewers

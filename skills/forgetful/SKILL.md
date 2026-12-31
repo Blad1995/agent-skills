@@ -11,7 +11,7 @@ Apply the `concise-english` skill when writing memory titles, content, and conte
 
 | Task | Read |
 |---|---|
-| When to engage memory in a feature; delegate to retriever/updater subagents | [lifecycle.md](lifecycle.md) |
+| When to engage memory in a feature; plan-time create/update/skip; delegate to retriever/updater subagents | [lifecycle.md](lifecycle.md) |
 | Store / load memories, documents, code artifacts | [memory.md](memory.md) + [memory-reference.md](memory-reference.md) |
 | Model people, orgs, services, components; entity relationships | [entities.md](entities.md) |
 | Flat search returns fragments across domains; graph walk | [explore.md](explore.md) |
