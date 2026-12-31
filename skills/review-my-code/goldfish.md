@@ -1,6 +1,6 @@
 # Goldfish reviewers and resolve step (shared)
 
-Shared by `/review-plan` and `review-my-code` (`/grill-me`). Inspired by the Elephant-Goldfish Model: the session that wrote the artifact (plan or code) is biased toward it. Fresh-context subagents review only the written artifact.
+Shared by the `review-plan` skill (`/review-plan`, writing-plans auto-revise) and `review-my-code` (`/grill-me`). Inspired by the Elephant-Goldfish Model: the session that wrote the artifact (plan or code) is biased toward it. Fresh-context subagents review only the written artifact.
 
 ## Spawning
 
@@ -33,7 +33,7 @@ The main agent wrote the artifact, so a wish to disagree is not evidence. Classi
 | **FIX** | Finding is valid | Propose the exact edit |
 | **CONTEST** | Reviewer is wrong, and evidence exists that the reviewer **could read** (file + symbol, or a line in the artifact) | Cite the evidence; no edit |
 | **ESCALATE** | Reviewer is wrong, but the evidence is outside the readable files (team convention, verbal decision) | Ask the user; no edit |
-| **DECLINE** | Nit not worth fixing | Record only |
+| **DECLINE** | Nit not worth fixing | Record as an accepted trade-off. Do not edit |
 
 Rules:
 - "This was intentional" is not evidence. No checkable evidence -> ESCALATE or FIX.

@@ -1,15 +1,24 @@
 ---
 name: parallel-exploring
-description: Explore a large codebase in parallel by launching multiple explore subagents that each investigate a different area simultaneously. Use when onboarding onto a new project, understanding architecture, or investigating a cross-cutting concern.
+description: Explore a large codebase in parallel by launching cheap/fast explore subagents that each investigate a different area simultaneously. Use when onboarding onto a new project, understanding architecture, investigating a cross-cutting concern, or when writing-plans explores before a plan.
 ---
 
 # Parallel Explore
 
-Use this skill when you need to understand a large or unfamiliar codebase quickly — onboarding onto a new project, investigating how a feature works across layers, or mapping the architecture.
+Use this skill when you need to understand a large or unfamiliar codebase quickly — onboarding onto a new project, investigating how a feature works across layers, mapping the architecture, or gathering code facts for `writing-plans`.
 
 ## How It Works
 
 The `Explore` (or `explore`) subagent is a fast, read-only agent optimized for searching and reading code (available in most agent clients). You can launch multiple explore agents in a single message and they run concurrently, each investigating a different area.
+
+## Model
+
+Use a cheap/fast model for every explore subagent:
+
+- Claude Code: set `model="chico"`.
+- Cursor: the `explore` subagent is already fast. Do not upgrade the model.
+
+The main agent synthesizes. It does not deep-read the tree.
 
 ## Steps
 
@@ -19,7 +28,7 @@ The `Explore` (or `explore`) subagent is a fast, read-only agent optimized for s
    - Infrastructure: CI/CD, Docker, deployment config
    - Shared: types, utilities, constants
 
-2. **Launch parallel explore agents** — use the Task tool with `subagent_type: "explore"` for each area. Launch them all in one message:
+2. **Launch parallel explore agents** — use the Task tool with `subagent_type: "explore"` for each area. Set the cheap/fast model per **Model** above. Launch them all in one message:
 
    ```
    Task 1: "Explore the frontend — find the main pages, routing setup, state management approach,
@@ -50,6 +59,8 @@ The `Explore` (or `explore`) subagent is a fast, read-only agent optimized for s
 ## Notes
 
 - Explore agents are read-only — they can't modify files.
+- Use a cheap/fast model. Do not use the default/stronger model for exploration.
 - Use `thoroughness: "very thorough"` in the prompt for comprehensive analysis.
 - Each agent has its own context window, so they can each read many files without running out of space.
 - For a single focused question, just use Grep or SemanticSearch directly — subagents are for broad exploration.
+- `writing-plans` calls this skill in Step 0. The main planner synthesizes. It does not replace this dispatch.

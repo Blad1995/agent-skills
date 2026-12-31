@@ -23,7 +23,7 @@ Ask open-ended questions in chat. Do not offer pre-canned options here. Continue
 - What problem does this solve? Who or what consumes it?
 - Hard constraints (external consumers, data, rollout, deadlines).
 - How is it handled today? Why does that not work?
-- Edge cases and explicit non-goals.
+- Edge cases. Explicit non-goals (never). Later goals (true, but not this work).
 - How do we measure success?
 
 Explore the codebase as needed to ground questions in real code.
@@ -84,9 +84,14 @@ Deduplicate findings. Write `<repo root>/tmp/brief-<YYYY-MM-DD>-<slug>.md` (crea
 | Migration and external impact | completed / not run |
 | Observability and on-call | completed / not run |
 
-## Goals / Non-goals
-- Goals: ...
-- Non-goals: ...
+## Goals
+- ...
+
+## Later
+- True goals that are out of this work. What this work must not paint into a corner.
+
+## Non-goals
+- Never. Not the same as Later.
 
 ## Alternatives weighed
 - <Alternative> — Rejected by author: <reason>
