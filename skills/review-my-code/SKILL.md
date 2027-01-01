@@ -1,6 +1,6 @@
 ---
 name: review-my-code
-description: Review code changes between current branch and master, checking against the task (task designator or link to plan/feature description) and coding best practices. Use when the user asks to review their code, runs /grill-me or /review-my-code, or wants feedback on current branch changes.
+description: Review code changes between current branch and master, checking against the task (task designator or link to plan/feature description) and coding best practices, then prove the one safety fact the change depends on. Use when the user asks to review their code, runs /grill-me or /review-my-code, or wants feedback on current branch changes.
 ---
 
 # Review My Code
@@ -30,7 +30,8 @@ Launch 3 parallel goldfish. Each gets: diff path, spec path, repo root, the path
 Then in the main agent:
 1. Deduplicate findings; verify each against the code yourself.
 2. Classify per the resolve step. Drop CONTEST items from the review (mention them in one line at the end with evidence); list ESCALATE items as questions to the user.
-3. Map remaining findings to buckets via [severity.md](severity.md) (reviewer severity is input, the decision tree decides the bucket) and print the §3 output.
+3. Map remaining findings to buckets via [severity.md](severity.md) (reviewer severity is input, the decision tree decides the bucket).
+4. Prove the **safety fact** (§1c), then print the §3 output.
 
 ## 1b. Severity and precedence (Linus-derived)
 
@@ -40,6 +41,23 @@ Precedence: **correctness > simplicity / good structure > overall stability > pe
 - Internal rewrites are not findings by themselves; only breaking an external consumer (FE-facing OpenAPI, partners, events, queued Celery task args) without migration is an Error.
 - Performance is ranked last; flag only clear issues (N+1, unbounded loads) unless the task is perf-related.
 - When structure is poor, propose the cleaner rewrite, not just a local patch.
+
+## 1c. Safety fact (hidden blast)
+
+Callers found by `rg` are the contract check (§2). This step is breakage **grep does not show**: library internals, wire/JSON/DB shapes, another language on the same bytes, feature flags, teardown or microtask order.
+
+The main agent (not goldfish) does this after resolve. Goldfish stay read-only. The Correctness lens may name hidden-blast risks.
+
+1. State **the one fact** this change is safe because of. Most small diffs are safe because of one claim (for example "this path only drops already-dead cache entries").
+2. Push that fact down this ladder as far as is cheap, and say where it stopped:
+   - said so — worthless alone
+   - pointed at `file:line`
+   - walked the failure and it cannot reach
+   - **ran** a script or test that calls the real code and fails loud if the fact is wrong
+   - reproduced it in the running app
+3. **Small diffs** (the in-session threshold, ~50 changed lines, and any review that skipped goldfish): a run is required. If you cannot run it, mark the fact **Unproven** and say why. Do not write a convincing paragraph instead.
+4. Larger diffs: run it when cheap. Otherwise say which rung you reached.
+5. Unproven does not by itself change the verdict. A disproved fact is a finding; bucket it via [severity.md](severity.md).
 
 ## 2. Review Guidelines
 
@@ -95,6 +113,7 @@ Focus your review on the following areas. Every finding must point at a concrete
 - For every changed public symbol: search all callers (`rg`) and confirm they match the new signature and error semantics.
 - Compare OpenAPI yaml vs handler vs response model; DB migration vs ORM model; Celery task args vs messages already queued; event payload vs consumer schema.
 - Breaking an external consumer without migration = Error. Internal rewrites = not a finding by themselves.
+- **Hidden blast:** also name breakage `rg` will miss (library source at the pinned version, wire format, flags, teardown order). Do not treat the caller list as the safety fact. The main agent proves that fact in §1c.
 
 ### Testing triggers (Linus-derived)
 - Missing integration test = Error if the plan or user agreed on tests; otherwise Things to improve.
@@ -114,6 +133,16 @@ Provide the review in three parts: a **verdict line**, a **summary table**, then
 ### Verdict line
 
 First line of the review: `Verdict: reject | request-changes | approve-with-nits | approve` (definitions in [severity.md](severity.md)). Buckets map to severity: Errors = blocker, Things to improve = request-changes, Nice to have = nitpick.
+
+### Safety fact
+
+Directly under the verdict, before the summary table:
+
+```markdown
+**Safety fact:** <the one claim>
+**Proof:** <command + outcome> | **Unproven:** <why>
+**Cleared:** <risks checked that do not hold, or —>
+```
 
 ### Summary table
 
