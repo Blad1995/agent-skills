@@ -2,6 +2,8 @@
 
 Compact the current conversation into a handoff document so a fresh agent can continue the work.
 
+For catch-up *in this chat* (you stayed, you lost the thread), use `/catch-up` instead.
+
 **Usage:** `/handoff` or `/handoff <what the next session will focus on>`
 
 1. **Location** — save to `<current project root>/tmp/handoff-<YYYY-MM-DD>-<slug>.md` (create `tmp/` if missing). Never `$TMPDIR`. If `tmp/` is not gitignored, warn the user.

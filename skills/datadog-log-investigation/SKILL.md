@@ -1,6 +1,6 @@
 ---
 name: datadog-log-investigation
-description: Investigate Datadog logs and APM traces/spans using the Datadog plugin/MCP. Use when the user asks to search logs, investigate an issue in Datadog, count or aggregate log events, or analyze a trace or span.
+description: Investigate Datadog logs and APM traces/spans using the Datadog plugin/MCP. Use when the user asks to search logs, investigate an issue in Datadog, count or aggregate log events, analyze a trace or span, or when reporting a measured speedup, regression, latency, or throughput.
 ---
 
 # Datadog Log Investigation
@@ -94,3 +94,24 @@ return r.data.map(s => ({ traceId: s.attributes.traceId, resource: s.attributes.
 - Traces can be dropped by sampling. A `trace_id` from a log can return "No trace found". This does not mean the request failed. Use logs, or search spans for a retained trace of the same resource.
 - Focus order: error spans (`@error.type`, `@error.message`, `http.status_code`) -> slowest span on the critical path -> downstream calls (`peer.service`, `http.url`, `peer.db.*`). Cite span durations for every latency claim.
 - Present a short tree: service -> resource -> duration -> status. Show only the decisive spans. Always include `trace_deep_link_url`.
+- Latency or throughput claims: also apply §7.
+
+## 7. Before you trust a number
+
+Use this when you report a speedup, regression, latency, or throughput (Datadog, a local benchmark, or a grill-me perf finding). Answer from a run, not from the code. Write the claim first, in shippable words ("export is 30% faster at p50 on the 60k-row dataset").
+
+For a ballpark the user asked for: one run is enough. Still answer **errors** and **did the work happen**, and say it is one run. A choice between options is never a ballpark.
+
+| # | Question | What "yes" needs |
+|---|---------|------------------|
+| 1 | Why not double? | Name the limiter (CPU, I/O, lock, load generator). Profile in a run you do not report. |
+| 2 | Was it tuned? | Both sides as production runs them (release, flags, pools, warm/cold cache). Defaults vs tuned is not a fair comparison. |
+| 3 | Did it break limits? | Arithmetic: a piece that is 10% of the run cannot make the run 50% faster. Past a physical limit, you measured the wrong thing. |
+| 4 | Did it error? | Count failures. Rejections are fast; timeouts and retries are slow. Check outputs are correct, not only present. |
+| 5 | Does it reproduce? | Each side ≥5 times, alternating. Report median and range. A gap smaller than run-to-run variation is no difference. |
+| 6 | Does it matter? | Next to any micro result, measure the user-facing path. Report the micro result as a share of that path. |
+| 7 | Did it even happen? | The timed region actually did the work (rows written, bytes read, result used). Lazy code and timeouts fake numbers. |
+
+**Report:** verdict first (faster, slower, no measurable difference, **inconclusive**). Then the number with unit, run count, range, and limiter. Inconclusive if you cannot name the limiter, a side ran untuned, or you skipped 4 or 7.
+
+`/grill-me` and `review-my-code` point here for any perf finding they would otherwise treat as measured.

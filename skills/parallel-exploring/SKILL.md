@@ -7,6 +7,8 @@ description: Explore a large codebase in parallel by launching multiple explore 
 
 Use this skill when you need to understand a large or unfamiliar codebase quickly — onboarding onto a new project, investigating how a feature works across layers, or mapping the architecture.
 
+For one named subsystem, use **`how`** (one explainer, mental-model write-up). For why it was built that way, use **`why`**. This skill is several areas at once.
+
 ## How It Works
 
 The `Explore` (or `explore`) subagent is a fast, read-only agent optimized for searching and reading code (available in most agent clients). You can launch multiple explore agents in a single message and they run concurrently, each investigating a different area.

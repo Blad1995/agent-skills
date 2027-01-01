@@ -16,7 +16,7 @@ alwaysApply: true
 
 ## Lessons
 - Session start in a repo: read the lessons file (`.cursor/lessons.md` or `.claude/lessons.md`) if it exists.
-- After any correction from me: apply the `capture-lessons` skill.
+- After any correction from me: apply the `capture-lessons` skill. Prefer making the mistake impossible (architecture, then types, lint, test) over adding prose.
 
 ## Verification before done
 - Never report done without proof. Run relevant tests (via `test-verifier` when available). If tests cannot run, say so explicitly.
@@ -28,5 +28,6 @@ alwaysApply: true
 
 ## Bug fixing
 - Bug with evidence (failing test, CI, traceback): find root cause and fix it without hand-holding.
+- Simple bugfix with a cheap integration path: failing integration test first, then the fix (`integration-tests` / `executing-plans`). Skip unit tests that do not add value.
 - Root cause or fix scope unclear: ask first.
 - No temporary fixes. Root causes only.

@@ -38,7 +38,7 @@ Go top-down; first match wins.
 5. Layering violation, dict-as-model, non-trivial logic duplicated in 2+ places -> **Things to improve**. The "no one-line helpers used once" rule still applies; no wrapper functions.
 6. Special-case branch that exists only for one edge -> **Things to improve**; ask whether a better data model removes it.
 7. Poor structure that a rewrite would fix -> propose the rewrite in **Things to improve** (in scope) or **Nice to have** (out of scope).
-8. Performance -> **Things to improve** only for clear issues; otherwise **Nice to have**. Ranked last.
+8. Performance -> **Things to improve** only for clear issues; otherwise **Nice to have**. Ranked last. A numeric speedup/regression claim without `datadog-log-investigation` §7 is **Unproven**, not a measured finding.
 9. Naming, style -> **Nice to have** (except repo rules such as named params and no abbreviations, which keep their existing bucket).
 
 ## Finding format
@@ -58,7 +58,8 @@ Never an Error; at most Nice to have:
 - Import order
 - Formatting that Black / Ruff handle
 - Test function naming
-- Comment style (single-line vs block)
+- Comment punctuation (single-line vs block)
+- Obvious comments that restate the next line (see `review-my-code` Comments: keep non-obvious ones)
 
 Repo style rules (named params, no abbreviations, docstring correctness) are **not** on this list.
 
