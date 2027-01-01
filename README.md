@@ -39,6 +39,7 @@ Skills with `disable-model-invocation: true` run only via explicit slash command
 | `/mr-points-still-applicable-summary` | Triage unresolved PR review threads. |
 | `/handoff` | Compact the conversation into `tmp/handoff-*.md` for a fresh agent. |
 | `/wait-what` | Stop and re-pitch: how we got here, questionable decisions. No code changes. |
+| `/why` | Why this code is this way: commits, PR/MR comments, Slack if available. Read-only. |
 
 Design flow (inspired by the [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model)): `/brainstorm` -> `/writing-plans` -> `/review-plan` -> `/implement-plan` -> `/grill-me`.
 
@@ -68,6 +69,7 @@ Design flow (inspired by the [Elephant-Goldfish Model](https://github.com/google
 | `resolving-merge-conflicts` | Resolve merge/rebase conflicts, preserving local branch intent. |
 | `migrate-and-prune-code` | Port legacy code while pruning dead branches, based on real-data evidence. |
 | `parallel-exploring` | Explore a codebase with concurrent `explore` subagents. |
+| `why` | Why this code is this way from git, PR/MR discussion, and Slack (if MCP is on). |
 | `datadog-log-investigation` | Search/aggregate Datadog logs and APM traces. |
 | `forgetful` | Forgetful memory: store/retrieve, entities, graph, hygiene, lifecycle. |
 | `capture-lessons` | Route lessons from user corrections to memory, rules/skills, or the repo lessons file. |
@@ -92,6 +94,7 @@ Only one MCP server is configured here: [Forgetful](https://github.com/scottrbk/
 |---|---|---|
 | `forgetful`, `forgetful-memory-retriever`, `forgetful-memory-updater` | Forgetful MCP | required |
 | `writing-plans`, `capture-lessons`, `/generate-tests` | Forgetful MCP | optional |
+| `why` | GitHub plugin **or** authenticated [`gh`](https://cli.github.com/) for PR comments; Slack plugin for threads | optional (git trail still runs) |
 | `datadog-log-investigation` | Datadog plugin | required |
 | `migrate-and-prune-code` | Datadog plugin, any DB MCP | optional |
 | `review-my-code`, `/grill-me` | Plugin/tool that resolves your task designator or plan link (task context) | optional |
