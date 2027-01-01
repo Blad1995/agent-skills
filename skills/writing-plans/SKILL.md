@@ -58,6 +58,7 @@ Use gathered examples in plan tasks (e.g. realistic fixtures, edge-case rows, ve
 4. Repeat until every important decision is resolved. Summarize agreed decisions briefly before proceeding.
 5. **Ask whether tests should be included in the plan.** Recommended default: **integration tests only** (observable behavior). Unit tests only for a logic-heavy unit with a clear interface that integration tests would miss; otherwise omit them. For a **simple bugfix**, plan the failing integration test *before* the production change. Respect the user's choice — if they decline tests, omit test steps from the plan.
 6. **Structure-first option (Linus-derived).** If the touched area is poorly structured, offer two variants through `AskQuestion`: "rewrite" (cleaner structure) and "minimal" (local change). Recommend "rewrite" when it simplifies the code. The plan follows the chosen variant.
+7. **Two shapes when a boundary is crossed.** If the change crosses a function or module boundary (new public signature, new type passed between layers, new module ownership), the plan must include **two** concrete sketches (types, signatures, or module shape) and pick one. Prefer the shape where each piece of state has one owner, each task has one way to do it, and callers need to know least. Redesign instead of patching if the same workaround would repeat. Skip this when the change stays inside one function with no new types.
 
 Only after clarification is complete, proceed to scope classification and the final plan.
 
@@ -125,6 +126,7 @@ For **small** plans, a short title and bullet list of steps is enough. No Mermai
 Put these before the tasks:
 
 - **Data model first** (all scopes when models change): list new or changed domain models, DB columns, DTOs, and their relations. Tasks derive from this list. Prefer a model change that removes special-case branches over adding branches.
+- **Two shapes** (when Step 0 item 7 applies): two signature/type/module sketches, then **Pick:** which one and why (one owner per state, one way per task, smallest caller surface). Tasks implement the picked shape only.
 - **External impact** (large scope only): changes visible to FE, partners, events, or queued Celery messages, plus the migration strategy (nullable column, dual-read, deprecation). Internal rewrites need no compatibility plan; write "None" when nothing external changes.
 - **Rejected alternatives** (large scope; 1-3 bullets): each with one-line "why not". Rank by correctness, then simplicity, then stability. Mention performance only if the task asks for it.
 - **Risk / rollback** (when migrations or behavior changes exist): what can go wrong and how to revert.
@@ -237,6 +239,7 @@ Before finishing, verify:
 - [ ] No placeholders; code snippets included where needed
 - [ ] No commit steps unless user requested them
 - [ ] Data model listed first when models change
+- [ ] If the change crosses a function or module boundary: two type/signature sketches and a pick
 - [ ] For large scope: External impact, Rejected alternatives present
 - [ ] Risk / rollback present when migrations or behavior changes exist
 - [ ] Plan mentions execution via `executing-plans` skill

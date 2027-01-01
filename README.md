@@ -60,7 +60,7 @@ Design flow (inspired by the [Elephant-Goldfish Model](https://github.com/google
 | Skill | What it does |
 |---|---|
 | `brainstorming` | Idea -> concept brief with parallel fresh-context lenses. No code. |
-| `writing-plans` | Implementation plans (`.plan.md`) with clarification and optional Forgetful memory. |
+| `writing-plans` | Implementation plans (`.plan.md`) with clarification, two shape sketches on a module boundary, optional Forgetful memory. |
 | `executing-plans` | Execute a plan step by step; coordinator mode delegates todos. |
 | `review-my-code` | Review branch vs `master` against the task: goldfish lenses, interrogate proof-gate, safety fact, severity model. |
 | `fix-mr-review-points` | Fetch unresolved PR review threads and implement fixes. Never resolves threads. |
