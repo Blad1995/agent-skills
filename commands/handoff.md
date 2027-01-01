@@ -2,7 +2,7 @@
 
 Compact the current conversation into a handoff document so a fresh agent can continue the work.
 
-For catch-up *in this chat* (you stayed, you lost the thread), use `/ketchup` instead.
+For catch-up *in this chat* (you stayed, you lost the thread), use `/catch-up` instead.
 
 **Usage:** `/handoff` or `/handoff <what the next session will focus on>`
 

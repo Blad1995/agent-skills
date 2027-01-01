@@ -39,7 +39,7 @@ Skills with `disable-model-invocation: true` run only via explicit slash command
 | `/fix-pre-commit` | Run pre-commit and stage hook fixes via `fix-pre-commit`. |
 | `/mr-points-still-applicable-summary` | Triage unresolved PR review threads. |
 | `/handoff` | Compact the conversation into `tmp/handoff-*.md` for a fresh agent. |
-| `/ketchup` | Catch up on this chat since your last message: what happened, what waits on you. |
+| `/catch-up` | Catch up on this chat since your last message: what happened, what waits on you. |
 | `/wait-what` | Stop and re-pitch: how we got here, questionable decisions. No code changes. |
 | `/how` | How a subsystem works now: one read-only explainer, mental-model write-up. |
 | `/why` | Why this code is this way: commits, PR/MR comments, Slack if available. Read-only. |
@@ -78,7 +78,7 @@ Design flow (inspired by the [Elephant-Goldfish Model](https://github.com/google
 | `datadog-log-investigation` | Search/aggregate Datadog logs and APM traces; vet speedup/regression numbers before reporting. |
 | `forgetful` | Forgetful memory: store/retrieve, entities, graph, hygiene, lifecycle. |
 | `capture-lessons` | Route corrections, then prevent repeats: architecture, types, lint, tests; docs last. |
-| `ketchup` | Catch up on this chat since the user's last message; action items decidable from the reply. |
+| `catch-up` | Catch up on this chat since the user's last message; action items decidable from the reply. |
 | `html-diagrams` | Offline HTML visual explainers (SVG diagrams, plan/diff reviews, recaps). |
 | `obsidian-manage-notes` | Manage Obsidian notes via the `obsidian` CLI. |
 | `concise-english` | Rewrite text into short, unambiguous controlled English; cut AI tells. |

@@ -1,12 +1,12 @@
 ---
-name: ketchup
-description: Catch the user up on what changed in this chat since their last message, in plain words, with every item waiting on them decidable from the reply alone. Use when the user runs /ketchup.
+name: catch-up
+description: Catch the user up on what changed in this chat since their last message, in plain words, with every item waiting on them decidable from the reply alone. Use when the user runs /catch-up or asks to catch up on this chat.
 disable-model-invocation: true
 ---
 
-# Ketchup
+# Catch up
 
-Catch the user up on what changed in **this chat** since the last message **they** wrote before `/ketchup`. Help them understand each change, not only where it stands. Then list every call waiting on them so they can decide from this reply alone.
+Catch the user up on what changed in **this chat** since the last message **they** wrote before `/catch-up`. Help them understand each change, not only where it stands. Then list every call waiting on them so they can decide from this reply alone.
 
 Assume they remember their last message and nothing after it. Notifications, tool results, and subagent reports are not their messages.
 
@@ -62,6 +62,6 @@ Keep each visual small: at most six boxes, at most eight words in each. Labels i
 
 Embed screenshots and videos inline when the change is visible, not only as links. If a visible change has none, mark its summary line `No screenshot yet` and say what changed on screen. Draw only from facts you have. Never invent a number. Never draw a screen you did not capture.
 
-A flow with 4+ nodes that Mermaid would mangle: also produce one `html-diagrams` recap if they ask for a standalone file. Chat still shows the ketchup reply.
+A flow with 4+ nodes that Mermaid would mangle: also produce one `html-diagrams` recap if they ask for a standalone file. Chat still shows the catch-up reply.
 
 **Chat:** the reply above. No code changes. No handoff file unless they ask for `/handoff`.
