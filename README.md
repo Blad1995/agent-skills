@@ -75,7 +75,7 @@ Design flow (inspired by the [Elephant-Goldfish Model](https://github.com/google
 | `why` | Why this code is this way from git, PR/MR discussion, and Slack (if MCP is on). |
 | `datadog-log-investigation` | Search/aggregate Datadog logs and APM traces; vet speedup/regression numbers before reporting. |
 | `forgetful` | Forgetful memory: store/retrieve, entities, graph, hygiene, lifecycle. |
-| `capture-lessons` | Route lessons from user corrections to memory, rules/skills, or the repo lessons file. |
+| `capture-lessons` | Route corrections, then prevent repeats: architecture, types, lint, tests; docs last. |
 | `ketchup` | Catch up on this chat since the user's last message; action items decidable from the reply. |
 | `html-diagrams` | Offline HTML visual explainers (SVG diagrams, plan/diff reviews, recaps). |
 | `obsidian-manage-notes` | Manage Obsidian notes via the `obsidian` CLI. |
