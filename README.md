@@ -31,7 +31,7 @@ Skills with `disable-model-invocation: true` run only via explicit slash command
 | `/writing-plans` | Plan via `writing-plans` (reads a `/brainstorm` brief if present). |
 | `/review-plan` | Review a `.plan.md` with fresh-context reviewers before implementing. |
 | `/implement-plan` | Execute a plan via `executing-plans` (todos delegated to `plan-task-implementer`). |
-| `/grill-me` | Review the branch via `review-my-code`: 3 fresh-context lenses, resolve step, severity buckets, proven safety fact. |
+| `/grill-me` | Review the branch via `review-my-code`: 3 goldfish lenses, interrogate (proven breaks only), safety fact, severity buckets. |
 | `/generate-tests` | Write integration tests for branch changes vs `master`. |
 | `/commit` | Commit via `git-commit-helper`. |
 | `/squash-commits` | Squash branch commits via `branch-commit-squash`. |
@@ -61,7 +61,7 @@ Design flow (inspired by the [Elephant-Goldfish Model](https://github.com/google
 | `brainstorming` | Idea -> concept brief with parallel fresh-context lenses. No code. |
 | `writing-plans` | Implementation plans (`.plan.md`) with clarification and optional Forgetful memory. |
 | `executing-plans` | Execute a plan step by step; coordinator mode delegates todos. |
-| `review-my-code` | Review branch vs `master` against the task designator or link to plan/feature description, with severity model. |
+| `review-my-code` | Review branch vs `master` against the task: goldfish lenses, interrogate proof-gate, safety fact, severity model. |
 | `fix-mr-review-points` | Fetch unresolved PR review threads and implement fixes. Never resolves threads. |
 | `mr-points-still-applicable-summary` | Classify PR review threads: still applicable vs fixed/deferred. Read-only. |
 | `git-commit-helper` | Conventional commit messages + staging workflow. |

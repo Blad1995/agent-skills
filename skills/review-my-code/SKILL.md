@@ -1,6 +1,6 @@
 ---
 name: review-my-code
-description: Review code changes between current branch and master, checking against the task (task designator or link to plan/feature description) and coding best practices, then prove the one safety fact the change depends on. Use when the user asks to review their code, runs /grill-me or /review-my-code, or wants feedback on current branch changes.
+description: Review code changes between current branch and master, checking against the task (task designator or link to plan/feature description) and coding best practices. Goldfish review, then interrogate proves Logic and Correctness breaks with a rerun, then prove the one safety fact. Use when the user asks to review their code, runs /grill-me or /review-my-code, or wants feedback on current branch changes.
 ---
 
 # Review My Code
@@ -30,8 +30,9 @@ Launch 3 parallel goldfish. Each gets: diff path, spec path, repo root, the path
 Then in the main agent:
 1. Deduplicate findings; verify each against the code yourself.
 2. Classify per the resolve step. Drop CONTEST items from the review (mention them in one line at the end with evidence); list ESCALATE items as questions to the user.
-3. Map remaining findings to buckets via [severity.md](severity.md) (reviewer severity is input, the decision tree decides the bucket).
-4. Prove the **safety fact** (§1c), then print the §3 output.
+3. Run [interrogate.md](interrogate.md): adversaries try to break the diff; keep Logic & Correctness Errors only when a rerun proves them.
+4. Map remaining findings to buckets via [severity.md](severity.md) (reviewer severity is input, the decision tree decides the bucket).
+5. Prove the **safety fact** (§1c), then print the §3 output.
 
 ## 1b. Severity and precedence (Linus-derived)
 
@@ -142,6 +143,7 @@ Directly under the verdict, before the summary table:
 **Safety fact:** <the one claim>
 **Proof:** <command + outcome> | **Unproven:** <why>
 **Cleared:** <risks checked that do not hold, or —>
+**Interrogate:** <n> proven, <n> dropped, <n> not run
 ```
 
 ### Summary table
