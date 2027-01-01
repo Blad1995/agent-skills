@@ -1,6 +1,6 @@
 ---
 name: concise-english
-description: Rewrite ambiguous, dense, or jargon-heavy English into short, single-meaning, active-voice sentences based on ASD-STE100 controlled-language rules. Use when the user asks to disambiguate, simplify, shorten, or make text concise or plain-language; when writing tool descriptions, error messages, prompts, system messages, log messages, or inter-agent instructions; or when text will be consumed by another agent, a translation pipeline, or a non-native English reader.
+description: Rewrite ambiguous, dense, jargon-heavy, or AI-tell English into short, single-meaning, active-voice sentences based on ASD-STE100 rules plus a short AI-tell cut list. Use when the user asks to disambiguate, simplify, shorten, unslop, or make text concise or plain-language; when writing tool descriptions, error messages, prompts, system messages, log messages, or inter-agent instructions; or when text will be consumed by another agent, a translation pipeline, or a non-native English reader.
 ---
 
 # Concise English (ASD-STE100-inspired)
@@ -12,7 +12,7 @@ Rewrite English so a machine or a non-native reader cannot misread it, based on 
 - Agent output (explanation, instruction, log message, tool description) reads as dense, jargon-heavy, or ambiguous.
 - Text will be consumed by another agent, a translation pipeline, or a non-native English reader, and misparsing has a real cost.
 - Writing a prompt, system message, or tool description that must be unambiguous.
-- User mentions: disambiguate, plain-language rewrite, controlled language, concise English, rewrite so an agent cannot misread this.
+- User mentions: disambiguate, plain-language rewrite, controlled language, concise English, unslop, sounds like AI, rewrite so an agent cannot misread this.
 
 Not for creative or marketing copy — STE is deliberately flat and literal.
 
@@ -55,6 +55,26 @@ Permit infinitive, imperative, simple present/past/future, past participle as ad
 
 **Exception:** where the compound form carries information the simple form cannot — current relevance ("the job has completed" = output available now) or a hedge ("may have failed") — keep it and flag the departure.
 
+## AI tells — cut in both modes
+
+STE removes misreading. This list removes the default-model voice. Apply even in STE-flavored mode.
+
+| Rule | Do | Don't |
+|---|---|---|
+| Banned filler words | Delete or replace with a fact | additionally, crucial, delve, enhance, foster, landscape, pivotal, showcase, testament, underscore, vibrant |
+| Plain "is" / "has" | "The job is the retry path." | "serves as", "stands as", "boasts", "features" |
+| No "not just X, but Y" | State the point | Contrast padding |
+| No empty -ing tails | End on the fact | "…, highlighting…", "…, ensuring…" |
+| No forced threes | As many items as are true | Triplets for rhythm |
+| No chatbot closers | Stop when the content ends | "I hope this helps!", "Let me know if…" |
+| No praise openers | Start with the content | "Great question.", "Absolutely." |
+| Cut filler | "to"; drop the throat-clearing | "In order to"; "It is important to note that" |
+| Colon for lists | Colon, then a list | Colon as a mid-sentence connector |
+| No figurative nouns | The concrete word | substrate, wedge, nexus, paradigm, north star, flywheel (as metaphor) |
+| No decorative emoji | Words only | Emoji that do not encode a required state |
+
+Also in the scan checklist: em dashes used as connectors. Split into two sentences (already a structural rule).
+
 ## Scan checklist (before rewriting)
 
 1. **Synonym rotation** — the same thing gets several names ("user", "customer", "client"). Pick one name, reuse it.
@@ -63,6 +83,7 @@ Permit infinitive, imperative, simple present/past/future, past participle as ad
 4. **Marketing adjectives** — seamless, robust, powerful, cutting-edge. Delete, or replace with the measurement.
 5. **Run-on sentences** — several ideas joined by semicolons or em dashes. One idea per sentence.
 6. **Soft phrasal verbs** — spin up, reach out, kick off. Use the single plain verb (start, contact, begin).
+7. **AI tells** — walk the table above.
 
 ## Process
 

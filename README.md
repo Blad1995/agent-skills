@@ -79,7 +79,7 @@ Design flow (inspired by the [Elephant-Goldfish Model](https://github.com/google
 | `ketchup` | Catch up on this chat since the user's last message; action items decidable from the reply. |
 | `html-diagrams` | Offline HTML visual explainers (SVG diagrams, plan/diff reviews, recaps). |
 | `obsidian-manage-notes` | Manage Obsidian notes via the `obsidian` CLI. |
-| `concise-english` | Rewrite text into short, unambiguous controlled English. |
+| `concise-english` | Rewrite text into short, unambiguous controlled English; cut AI tells. |
 | `write-docstrings` | Python docstrings: business what/why, NumPy style. |
 | `writing-for-agents` | Reference for writing agent-facing documents (skills, AGENTS.md). |
 
