@@ -16,7 +16,7 @@ Apply `concise-english` to the write-up (STE-flavored mode). Quotes, author name
 - **Gaps are findings.** If the record does not say why, say so. Do not fill the gap from the code's current shape.
 - External services (GitHub, Slack, Linear): MCP tools only. No raw HTTP. `gh` is allowed as the GitHub fallback already used in `fix-mr-review-points`.
 
-Pair with **`parallel-exploring`** (or a later `/how`) for *how it works now*. This skill is motivation and change history.
+Pair with **`how`** for *how it works now*. Use **`parallel-exploring`** when the question spans several layers at once. This skill is motivation and change history.
 
 ## 1. Scope the target
 

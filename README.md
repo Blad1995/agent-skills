@@ -39,6 +39,7 @@ Skills with `disable-model-invocation: true` run only via explicit slash command
 | `/mr-points-still-applicable-summary` | Triage unresolved PR review threads. |
 | `/handoff` | Compact the conversation into `tmp/handoff-*.md` for a fresh agent. |
 | `/wait-what` | Stop and re-pitch: how we got here, questionable decisions. No code changes. |
+| `/how` | How a subsystem works now: one read-only explainer, mental-model write-up. |
 | `/why` | Why this code is this way: commits, PR/MR comments, Slack if available. Read-only. |
 
 Design flow (inspired by the [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model)): `/brainstorm` -> `/writing-plans` -> `/review-plan` -> `/implement-plan` -> `/grill-me`.
@@ -69,6 +70,7 @@ Design flow (inspired by the [Elephant-Goldfish Model](https://github.com/google
 | `resolving-merge-conflicts` | Resolve merge/rebase conflicts, preserving local branch intent. |
 | `migrate-and-prune-code` | Port legacy code while pruning dead branches, based on real-data evidence. |
 | `parallel-exploring` | Explore a codebase with concurrent `explore` subagents. |
+| `how` | How a subsystem works now: one read-only explainer, mental-model write-up. |
 | `why` | Why this code is this way from git, PR/MR discussion, and Slack (if MCP is on). |
 | `datadog-log-investigation` | Search/aggregate Datadog logs and APM traces. |
 | `forgetful` | Forgetful memory: store/retrieve, entities, graph, hygiene, lifecycle. |
