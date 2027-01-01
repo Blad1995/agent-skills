@@ -56,7 +56,7 @@ Use gathered examples in plan tasks (e.g. realistic fixtures, edge-case rows, ve
    - Open questions about scope, rollout, or backwards compatibility
 3. **Ask the user** targeted questions about each unclear point. Use `AskQuestion` when it fits; otherwise ask conversationally.
 4. Repeat until every important decision is resolved. Summarize agreed decisions briefly before proceeding.
-5. **Ask whether tests should be included in the plan.** Recommended default: **integration tests only** (repo convention for meaningful behavior coverage). Respect the user's choice — if they decline tests, omit test steps from the plan.
+5. **Ask whether tests should be included in the plan.** Recommended default: **integration tests only** (observable behavior). Unit tests only for a logic-heavy unit with a clear interface that integration tests would miss; otherwise omit them. For a **simple bugfix**, plan the failing integration test *before* the production change. Respect the user's choice — if they decline tests, omit test steps from the plan.
 6. **Structure-first option (Linus-derived).** If the touched area is poorly structured, offer two variants through `AskQuestion`: "rewrite" (cleaner structure) and "minimal" (local change). Recommend "rewrite" when it simplifies the code. The plan follows the chosen variant.
 
 Only after clarification is complete, proceed to scope classification and the final plan.

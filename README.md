@@ -80,6 +80,8 @@ Design flow (inspired by the [Elephant-Goldfish Model](https://github.com/google
 | `html-diagrams` | Offline HTML visual explainers (SVG diagrams, plan/diff reviews, recaps). |
 | `obsidian-manage-notes` | Manage Obsidian notes via the `obsidian` CLI. |
 | `concise-english` | Rewrite text into short, unambiguous controlled English; cut AI tells. |
+| `integration-tests` | Default tests: real user-visible path; failing test first on a simple bugfix. Repo copy wins. |
+| `write-unit-tests` | Unit tests only for logic-heavy units with a clear interface. Repo copy wins. |
 | `write-docstrings` | Python docstrings: business what/why, NumPy style. |
 | `writing-for-agents` | Reference for writing agent-facing documents (skills, AGENTS.md). |
 
@@ -104,6 +106,6 @@ Only one MCP server is configured here: [Forgetful](https://github.com/scottrbk/
 | `review-my-code`, `/grill-me` | Plugin/tool that resolves your task designator or plan link (task context) | optional |
 | `fix-mr-review-points`, `mr-points-still-applicable-summary` | GitHub plugin **or** authenticated [`gh`](https://cli.github.com/) CLI | one required |
 | `obsidian-manage-notes` | Obsidian CLI + running Obsidian app | required |
-| `test-writer`, `test-verifier` | Optional repo skills `running_tests_locally`, `integration-tests`, `write-unit-tests` | optional |
+| `test-writer`, `test-verifier` | Optional repo skills `running_tests_locally`; this repo's `integration-tests` / `write-unit-tests` are fallbacks (repo copies win) | optional |
 
 Everything else needs no MCP.

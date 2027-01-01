@@ -114,10 +114,12 @@ For each **pending** todo, in frontmatter order:
 1. Mark `in_progress` in TodoWrite.
 2. Find matching section in the markdown body (by task number, heading, or `id` slug).
 3. Dispatch to `plan-task-implementer` per Coordinator mode (or implement inline if trivial). Plan steps are followed exactly — files, code snippets, verifications.
-4. **Tests:** If the plan includes optional test steps, confirm with the user that implementation is final before writing tests (unless the plan already states tests are in scope and approved).
-   - **Delegate, don't inline:** run/verify tests via the `test-verifier` subagent (it returns only a compact verdict + root causes) and create new tests via the `test-writer` subagent (it follows the repo test skills and self-verifies). This keeps pytest output and test-file authoring out of the main agent's context. Running/verifying tests directly from the main agent pollutes the chat — always delegate per this rule, per the repo lessons file (see `capture-lessons`).
+4. **Tests** (delegate; never inline pytest into this chat):
+   - **Kind:** integration tests by default (`integration-tests`). Unit tests only for logic-heavy units with a clear interface (`write-unit-tests`). Skip unit tests that do not add a failure mode an integration test would miss.
+   - **Simple bugfix** (intended vs actual behavior is clear, cheap integration path): do **not** wait for "implementation is final". Order: `test-writer` (failing integration test) → `test-verifier` (must fail for that bug) → `plan-task-implementer` (fix only) → `test-verifier` (must pass). If the new test passes before the fix, send it back; the test is wrong.
+   - **Feature / optional tests:** confirm with the user that implementation is final before writing tests, unless the plan already states tests are in scope and approved. Then `test-writer` after the implementer.
 5. Run verifications/tests specified in the plan when present.
-6. **Verification gate (Linus-derived):** mark `completed` only after plan-listed verifications pass, plus lint on touched files (`pre-commit run --files <touched files>`). Does not force new tests; the "confirm before tests" rule above wins.
+6. **Verification gate (Linus-derived):** mark `completed` only after plan-listed verifications pass, plus lint on touched files (`pre-commit run --files <touched files>`). Does not force new tests; the bugfix order and the "confirm before feature tests" rule above win.
 7. Mark `completed` in TodoWrite **and** update the plan file frontmatter.
 
 ### Deviation log (Linus-derived)

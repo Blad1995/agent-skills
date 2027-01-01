@@ -28,5 +28,6 @@ alwaysApply: true
 
 ## Bug fixing
 - Bug with evidence (failing test, CI, traceback): find root cause and fix it without hand-holding.
+- Simple bugfix with a cheap integration path: failing integration test first, then the fix (`integration-tests` / `executing-plans`). Skip unit tests that do not add value.
 - Root cause or fix scope unclear: ask first.
 - No temporary fixes. Root causes only.
