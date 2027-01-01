@@ -40,7 +40,7 @@ Read and apply [severity.md](severity.md): precedence, decision tree, verdict, f
 
 Precedence: **correctness > simplicity / good structure > overall stability > performance**.
 - Internal rewrites are not findings by themselves; only breaking an external consumer (FE-facing OpenAPI, partners, events, queued Celery task args) without migration is an Error.
-- Performance is ranked last; flag only clear issues (N+1, unbounded loads) unless the task is perf-related.
+- Performance is ranked last; flag only clear issues (N+1, unbounded loads) unless the task is perf-related. A speedup or regression you would report as a number must pass `datadog-log-investigation` §7 (limiter, errors, repeats, the work happened) or be labeled **Unproven**.
 - When structure is poor, propose the cleaner rewrite, not just a local patch.
 
 ## 1c. Safety fact (hidden blast)
