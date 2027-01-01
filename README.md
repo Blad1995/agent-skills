@@ -28,7 +28,8 @@ Skills with `disable-model-invocation: true` run only via explicit slash command
 | Command | What it does |
 |---|---|
 | `/brainstorm` | Idea -> reviewed concept brief (`tmp/brief-*.md`) via `brainstorming`. No code. |
-| `/writing-plans` | Plan via `writing-plans` (reads a `/brainstorm` brief if present). |
+| `/writing-plans` | Plan via `writing-plans` (reads a `/brainstorm` brief if present). Restate the goal first. |
+| `/sharpen` | Rewrite a prompt deeper, not bigger. Does not do the task. |
 | `/review-plan` | Review a `.plan.md` with fresh-context reviewers before implementing. |
 | `/implement-plan` | Execute a plan via `executing-plans` (todos delegated to `plan-task-implementer`). |
 | `/grill-me` | Review the branch via `review-my-code`: 3 goldfish lenses, interrogate (proven breaks only), safety fact, severity buckets. |
@@ -60,7 +61,8 @@ Design flow (inspired by the [Elephant-Goldfish Model](https://github.com/google
 | Skill | What it does |
 |---|---|
 | `brainstorming` | Idea -> concept brief with parallel fresh-context lenses. No code. |
-| `writing-plans` | Implementation plans (`.plan.md`) with clarification, two shape sketches on a module boundary, optional Forgetful memory. |
+| `writing-plans` | Implementation plans (`.plan.md`): restate the goal, clarification, two shapes on a boundary, optional Forgetful memory. |
+| `sharpen` | Rewrite a prompt deeper, not bigger. Does not do the task. |
 | `executing-plans` | Execute a plan step by step; coordinator mode delegates todos. |
 | `review-my-code` | Review branch vs `master` against the task: goldfish lenses, interrogate proof-gate, safety fact, severity model. |
 | `fix-mr-review-points` | Fetch unresolved PR review threads and implement fixes. Never resolves threads. |

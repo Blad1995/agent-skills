@@ -58,7 +58,8 @@ Never an Error; at most Nice to have:
 - Import order
 - Formatting that Black / Ruff handle
 - Test function naming
-- Comment style (single-line vs block)
+- Comment punctuation (single-line vs block)
+- Obvious comments that restate the next line (see `review-my-code` Comments: keep non-obvious ones)
 
 Repo style rules (named params, no abbreviations, docstring correctness) are **not** on this list.
 

@@ -23,7 +23,7 @@ Launch 3 parallel goldfish. Each gets: diff path, spec path, repo root, the path
 
 | Lens | §2 sections |
 |------|-------------|
-| **Correctness and contract** | Logic & Correctness, Contract check, Special cases and comment truth; swallowed exceptions and dirty hacks from Code Quality |
+| **Correctness and contract** | Logic & Correctness, Contract check, Special cases and comment truth, Comments; swallowed exceptions and dirty hacks from Code Quality |
 | **Structure and YAGNI** | Architecture & Approach, Layering checklist, Function Granularity, Best Practices & Style, Naming & Documentation |
 | **Requirements compliance** | Requirements Compliance, Testing triggers |
 
@@ -93,6 +93,11 @@ Focus your review on the following areas. Every finding must point at a concrete
 - Identify "vibe-coded" or unrefined parts: code that works but was clearly not thought through, copy-pasted, or AI-generated without cleanup.
 - Spot dirty hacks: magic numbers, hardcoded values, commented-out code, swallowed exceptions, leftover print/debug statements, stray TODOs.
 
+### Comments
+- **Delete (finding):** comments that restate the next line, section banners, commented-out corpses, and narration (`increment the counter`).
+- **Keep:** comments that explain what the code does not show — why not the obvious approach, an external/vendor/protocol constraint, a number whose origin is elsewhere, a race or ordering trap.
+- Do not flag a keep-comment. Prefer a rename or extract when that removes an *obvious* comment. Do not delete a non-obvious comment to look clean.
+
 ### Architecture & Approach
 - Think critically about whether the chosen approach is the best possible one.
 - Verify adherence to the overall repository structure.
@@ -125,7 +130,7 @@ Focus your review on the following areas. Every finding must point at a concrete
 - Docstring or comment that contradicts the code = Error (a misleading comment is a bug).
 
 ### Non-block list (Linus-derived)
-Never an Error: import order, formatting handled by Black/Ruff, test function naming, comment style. Repo style rules (named params, no abbreviations, docstring correctness) are not on this list.
+Never an Error: import order, formatting handled by Black/Ruff, test function naming, comment *punctuation* (single-line vs block). Obvious restating comments are Nice to have. A comment that contradicts the code is still an Error. Repo style rules (named params, no abbreviations, docstring correctness) are not on this list.
 
 ## 3. Output Format
 

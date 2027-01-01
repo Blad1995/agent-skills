@@ -48,17 +48,18 @@ Use gathered examples in plan tasks (e.g. realistic fixtures, edge-case rows, ve
 **Do not write the final plan until requirements are clean and unambiguous.**
 
 1. Parse the user's request and explore the relevant codebase. If a brainstorm brief exists (path passed, or latest `tmp/brief-*.md` matching the feature), read it first: carry its goals, non-goals, and key decisions forward; reuse "Alternatives weighed" as **Rejected alternatives**; treat its open questions as clarification items.
-2. Identify **problematic or unclear** areas:
+2. **In your own words.** Before questions, restate: the user's goal, the problem, and the smallest change that meets it. Put this in chat and as the plan **Goal**. If the restatement might be wrong, ask before continuing. Do not start clarifying from a guessed goal.
+3. Identify **problematic or unclear** areas:
    - Ambiguous requirements or missing acceptance criteria
    - Unclear ownership between services/modules
    - Edge cases, migration risks, or breaking-change surfaces
    - Contradictions between the prompt and existing code behavior
    - Open questions about scope, rollout, or backwards compatibility
-3. **Ask the user** targeted questions about each unclear point. Use `AskQuestion` when it fits; otherwise ask conversationally.
-4. Repeat until every important decision is resolved. Summarize agreed decisions briefly before proceeding.
-5. **Ask whether tests should be included in the plan.** Recommended default: **integration tests only** (observable behavior). Unit tests only for a logic-heavy unit with a clear interface that integration tests would miss; otherwise omit them. For a **simple bugfix**, plan the failing integration test *before* the production change. Respect the user's choice — if they decline tests, omit test steps from the plan.
-6. **Structure-first option (Linus-derived).** If the touched area is poorly structured, offer two variants through `AskQuestion`: "rewrite" (cleaner structure) and "minimal" (local change). Recommend "rewrite" when it simplifies the code. The plan follows the chosen variant.
-7. **Two shapes when a boundary is crossed.** If the change crosses a function or module boundary (new public signature, new type passed between layers, new module ownership), the plan must include **two** concrete sketches (types, signatures, or module shape) and pick one. Prefer the shape where each piece of state has one owner, each task has one way to do it, and callers need to know least. Redesign instead of patching if the same workaround would repeat. Skip this when the change stays inside one function with no new types.
+4. **Ask the user** targeted questions about each unclear point. Use `AskQuestion` when it fits; otherwise ask conversationally.
+5. Repeat until every important decision is resolved. Summarize agreed decisions briefly before proceeding.
+6. **Ask whether tests should be included in the plan.** Recommended default: **integration tests only** (observable behavior). Unit tests only for a logic-heavy unit with a clear interface that integration tests would miss; otherwise omit them. For a **simple bugfix**, plan the failing integration test *before* the production change. Respect the user's choice — if they decline tests, omit test steps from the plan.
+7. **Structure-first option (Linus-derived).** If the touched area is poorly structured, offer two variants through `AskQuestion`: "rewrite" (cleaner structure) and "minimal" (local change). Recommend "rewrite" when it simplifies the code. The plan follows the chosen variant.
+8. **Two shapes when a boundary is crossed.** If the change crosses a function or module boundary (new public signature, new type passed between layers, new module ownership), the plan must include **two** concrete sketches (types, signatures, or module shape) and pick one. Prefer the shape where each piece of state has one owner, each task has one way to do it, and callers need to know least. Redesign instead of patching if the same workaround would repeat. Skip this when the change stays inside one function with no new types.
 
 Only after clarification is complete, proceed to scope classification and the final plan.
 
@@ -230,6 +231,7 @@ Skip this section entirely for small refactors/restructuring.
 
 Before finishing, verify:
 
+- [ ] Goal restated in your own words (problem + smallest change) in chat and in the plan
 - [ ] Ambiguities were surfaced and resolved with the user before the final plan
 - [ ] User was asked whether tests should be included (integration tests recommended)
 - [ ] Scope classified as small or large; format matches
